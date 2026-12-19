@@ -21,7 +21,7 @@ hugoblox:
     # Short tagline displayed on your site
     tagline: ""
     # Site meta description for search engines and social sharing
-    description: "Academic homepage of Tianma Hu (胡天马), graduate student at Tianjin University of Technology, researching Deep Learning and Explainable AI (Interpretability)."
+    description: "Academic homepage of Tianma Hu (胡天马), M.S. student in Computer Science at Tianjin University of Technology, researching Deep Learning and Explainable AI (Interpretability)."
     # Social accounts (used for meta tags like Twitter Cards)
     social:
       twitter: "" # Twitter/X handle for Twitter Cards (without @)

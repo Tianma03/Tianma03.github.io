@@ -11,9 +11,9 @@ name:
 postnominals: []
 status:
   icon: "🎓"
-role: Graduate Student
+role: M.S. student in Computer Science
 bio: |
-  I am a graduate student at Tianjin University of Technology.
+  I am an M.S. student in Computer Science at Tianjin University of Technology.
   My research focuses on Deep Learning and Explainable AI (Interpretability),
   with an emphasis on understanding neural network representations and building
   transparent, trustworthy AI systems.
@@ -42,7 +42,7 @@ interests:
   - Model Interpretability
 
 education:
-  - degree: Graduate Student
+  - degree: M.S. in Computer Science
     institution: Tianjin University of Technology
     summary: |
       Research focus: Deep Learning and Explainable AI (Interpretability).
