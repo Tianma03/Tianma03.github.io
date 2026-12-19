@@ -42,7 +42,7 @@ sections:
 
         My research interests lie in **Deep Learning** and **Explainable AI (Interpretability)**, focusing on understanding how deep neural networks represent information and make decisions.
 
-        Welcome to explore my research and feel free to connect via GitHub or Google Scholar!
+        Welcome to explore my research and feel free to reach out via email (`hutianma15299@stud.tjut.edu.cn` / `mitsuha152991@gmail.com`) or connect on GitHub and Google Scholar!
     design:
       columns: '1'
   - block: collection

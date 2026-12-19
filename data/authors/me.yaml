@@ -23,9 +23,12 @@ affiliations:
     url: https://www.tjut.edu.cn/
 
 links:
-  # - icon: at-symbol
-  #   url: mailto:your-email@example.com
-  #   label: E-mail Me
+  - icon: at-symbol
+    url: mailto:hutianma15299@stud.tjut.edu.cn
+    label: Academic Email (TJUT)
+  - icon: at-symbol
+    url: mailto:mitsuha152991@gmail.com
+    label: Personal Email (Gmail)
   - icon: brands/github
     url: https://github.com/Tianma03
   - icon: academicons/google-scholar
