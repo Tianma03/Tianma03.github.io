@@ -54,9 +54,7 @@ sections:
           - publications
         featured_only: true
     design:
-      view: article-grid
-      fill_image: false
-      columns: 2
+      view: pub-horizontal
   - block: collection
     content:
       title: Recent Publications

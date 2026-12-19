@@ -1,0 +1,70 @@
+{{ $item := .item }}
+{{ $link := $item.RelPermalink }}
+{{ $resource := partial "functions/get_featured_image.html" $item }}
+{{ $pub := partial "functions/resolve_publication.html" $item }}
+{{ $has_attachments := partial "functions/has_attachments" $item }}
+{{ $year_value := $item.Params.event_start | default $item.Date }}
+{{ $year := (time $year_value).Format "2006" }}
+
+<article class="group flex flex-col md:flex-row items-stretch bg-white dark:bg-zinc-900 rounded-2xl ring-1 ring-zinc-900/10 dark:ring-white/10 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+  {{ with $resource }}
+  <div class="md:w-5/12 lg:w-1/2 shrink-0 bg-white flex items-center justify-center p-4 sm:p-5 border-b md:border-b-0 md:border-r border-zinc-100 dark:border-zinc-800">
+    <a href="{{ $link }}" class="block w-full">
+      <img src="{{ .RelPermalink }}"
+           alt="{{ $item.Title | plainify }}"
+           class="w-full h-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+           loading="lazy"
+           decoding="async">
+    </a>
+  </div>
+  {{ end }}
+
+  <div class="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-3">
+    <div class="space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        {{ with $pub.display_short }}
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+            {{ . | markdownify }}
+          </span>
+        {{ else }}
+          {{ with $pub.display }}
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+              {{ . | markdownify }}
+            </span>
+          {{ end }}
+        {{ end }}
+        {{ with $item.Params.tags }}
+          {{ range first 2 . }}
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              {{ . }}
+            </span>
+          {{ end }}
+        {{ end }}
+      </div>
+
+      <h3 class="text-lg sm:text-xl font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+        <a href="{{ $link }}" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+          {{ $item.Title }}
+        </a>
+      </h3>
+
+      <div class="text-sm text-zinc-600 dark:text-zinc-400">
+        {{ partial "page_metadata_authors" $item }}
+        <span class="mx-1">·</span>
+        <span>{{ $year }}</span>
+      </div>
+
+      {{ with $item.Params.summary }}
+      <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {{ . | markdownify }}
+      </p>
+      {{ end }}
+    </div>
+
+    {{ if $has_attachments }}
+    <div class="pt-2 flex flex-wrap gap-2">
+      {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+    </div>
+    {{ end }}
+  </div>
+</article>
