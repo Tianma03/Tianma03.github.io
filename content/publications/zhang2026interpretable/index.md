@@ -43,6 +43,11 @@ links:
     label: OpenReview PDF
     url: https://openreview.net/pdf/4c0f84c0ed632a2e77535807e6e9c0e3267b9a3c.pdf
 
+image:
+  caption: 'Overview of the generator-based evaluation framework under geometric and semantic perturbations.'
+  focal_point: 'Center'
+  preview_only: false
+
 projects: []
 slides: ""
 ---
