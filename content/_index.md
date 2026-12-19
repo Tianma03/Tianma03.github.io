@@ -12,9 +12,9 @@ sections:
       username: me
       text: ''
       # Show a call-to-action button under your biography? (optional)
-      button:
-        text: Download CV
-        url: uploads/resume.pdf
+      # button:
+      #   text: Download CV
+      #   url: uploads/resume.pdf
       headings:
         about: ''
         education: ''
@@ -38,11 +38,11 @@ sections:
       title: '📚 My Research'
       subtitle: ''
       text: |-
-        Use this area to speak to your mission. I'm a research scientist in the Moonshot team at DeepMind. I blog about machine learning, deep learning, and moonshots.
+        I am a graduate student at **Tianjin University of Technology (天津理工大学)**.
 
-        I apply a range of qualitative and quantitative methods to comprehensively investigate the role of science and technology in the economy.
+        My research interests lie in **Deep Learning** and **Explainable AI (Interpretability)**, focusing on understanding how deep neural networks represent information and make decisions.
 
-        Please reach out to collaborate 😃
+        Welcome to explore my research and feel free to connect via GitHub or Google Scholar!
     design:
       columns: '1'
   - block: collection
