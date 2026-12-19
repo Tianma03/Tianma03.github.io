@@ -36,12 +36,9 @@ links:
   - type: preprint
     label: arXiv
     url: https://arxiv.org/abs/2609.38625
-  - type: pdf
-    label: arXiv PDF
-    url: https://arxiv.org/pdf/2609.38625
-  - type: pdf
-    label: OpenReview PDF
-    url: https://openreview.net/pdf/4c0f84c0ed632a2e77535807e6e9c0e3267b9a3c.pdf
+  - type: preprint
+    label: OpenReview
+    url: https://openreview.net/forum?id=GckHR5gDV2
 
 image:
   caption: 'Overview of the generator-based evaluation framework under geometric and semantic perturbations.'
