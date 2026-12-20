@@ -13,7 +13,8 @@ status:
   icon: "🎓"
 role: M.S. student in Computer Science
 bio: |
-  I am an M.S. student in Computer Science at Tianjin University of Technology.
+  I am an M.S. student in Computer Science at Tianjin University of Technology,
+  advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm).
   My research focuses on Deep Learning and Explainable AI (Interpretability),
   with an emphasis on understanding neural network representations and building
   transparent, trustworthy AI systems.
@@ -45,6 +46,7 @@ education:
   - degree: M.S. in Computer Science
     institution: Tianjin University of Technology
     summary: |
+      Advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm).
       Research focus: Deep Learning and Explainable AI (Interpretability).
 
 experience: []

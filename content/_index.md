@@ -38,7 +38,7 @@ sections:
       title: '📚 My Research'
       subtitle: ''
       text: |-
-        I am an M.S. student in Computer Science at **Tianjin University of Technology (天津理工大学)**.
+        I am an M.S. student in Computer Science at **Tianjin University of Technology (天津理工大学)**, working in the research group of [Prof. Xu Cheng (程徐)](https://cs.tjut.edu.cn/info/1211/2197.htm).
 
         My research interests lie in **Deep Learning** and **Explainable AI (Interpretability)**, focusing on understanding how deep neural networks represent information and make decisions.
 
