@@ -51,7 +51,23 @@ education:
 
 experience: []
 
-skills: []
+skills:
+  - name: Technical Skills
+    items:
+      - label: Python
+        level: 5
+      - label: PyTorch
+        level: 5
+      - label: Linux / Git
+        level: 4
+  - name: Research & Tools
+    items:
+      - label: LaTeX & Academic Writing
+        level: 5
+      - label: Experiment Tracking (TensorBoard)
+        level: 4
+      - label: Data Visualization
+        level: 4
 
 languages:
   - name: Chinese
