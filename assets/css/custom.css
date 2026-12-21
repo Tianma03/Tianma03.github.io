@@ -42,3 +42,52 @@
   position: relative;
   z-index: 1;
 }
+
+/* Animated Tianjin University of Technology emblem next to university affiliation */
+@keyframes tjut-emblem-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    filter: drop-shadow(0 1px 3px rgba(153, 27, 27, 0.22));
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(3deg);
+    filter: drop-shadow(0 3px 8px rgba(153, 27, 27, 0.45));
+  }
+}
+
+a[href="https://www.tjut.edu.cn/"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  vertical-align: middle;
+}
+
+a[href="https://www.tjut.edu.cn/"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.55em;
+  height: 1.55em;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: url("/media/tjut-logo.png");
+  background-size: 92% 92%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px rgba(153, 27, 27, 0.14);
+  animation: tjut-emblem-float 3.2s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dark a[href="https://www.tjut.edu.cn/"]::before {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+}
+
+a[href="https://www.tjut.edu.cn/"]:hover::before {
+  animation-play-state: paused;
+  transform: translateY(-1px) scale(1.18) rotate(16deg);
+  filter: drop-shadow(0 4px 10px rgba(185, 28, 28, 0.52));
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.35);
+}
