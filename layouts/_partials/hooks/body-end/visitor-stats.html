@@ -1,0 +1,30 @@
+<!-- Lightweight real-time site views & visitors counter (Vercount) -->
+<script>
+(function () {
+  function mountVisitorStats() {
+    var footer = document.querySelector('footer');
+    if (!footer || document.getElementById('vercount_container_site_pv')) return;
+
+    var bar = document.createElement('p');
+    bar.id = 'vercount_container_site_pv';
+    bar.className = 'text-center text-xs text-slate-500 dark:text-slate-400 pb-2';
+    bar.innerHTML =
+      'Total Views: <strong id="vercount_value_site_pv">-</strong>' +
+      ' &nbsp;·&nbsp; ' +
+      'Visitors: <strong id="vercount_value_site_uv">-</strong>';
+
+    footer.insertBefore(bar, footer.firstChild);
+
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://events.vercount.one/js';
+    document.body.appendChild(s);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountVisitorStats);
+  } else {
+    mountVisitorStats();
+  }
+})();
+</script>
