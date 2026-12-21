@@ -45,6 +45,7 @@ interests:
 education:
   - degree: M.S. in Computer Science
     institution: Tianjin University of Technology
+    start: 2025-09-01
     summary: |
       Advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm).
       Research focus: Deep Learning and Explainable AI (Interpretability).
