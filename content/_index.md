@@ -38,7 +38,7 @@ sections:
       title: '📚 My Research'
       subtitle: ''
       text: |-
-        I am an M.S. student in Computer Science at **Tianjin University of Technology (天津理工大学)**, conducting research under the supervision of [Prof. Xu Cheng (程徐)](https://cs.tjut.edu.cn/info/1211/2197.htm).
+        I am an M.S. student in Computer Science at **Tianjin University of Technology (天津理工大学)**, conducting research under the supervision of [Prof. Xu Cheng (程徐)](https://cs.tjut.edu.cn/info/1211/2197.htm) and [Dr. Hanwei Zhang](https://hanwei0912.github.io/) (Dependable AI Systems Group, Saarland University).
 
         My research interests lie in **Deep Learning** and **Explainable AI (Interpretability)**, focusing on understanding how deep neural networks represent information and make decisions.
 

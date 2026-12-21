@@ -14,7 +14,8 @@ status:
 role: M.S. student in Computer Science
 bio: |
   I am an M.S. student in Computer Science at Tianjin University of Technology,
-  advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm).
+  advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm) and
+  [Dr. Hanwei Zhang](https://hanwei0912.github.io/) (Saarland University).
   My research focuses on Deep Learning and Explainable AI (Interpretability),
   with an emphasis on understanding neural network representations and building
   transparent, trustworthy AI systems.
@@ -47,7 +48,7 @@ education:
     institution: Tianjin University of Technology
     start: 2025-09-01
     summary: |
-      Advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm).
+      Advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm) and [Dr. Hanwei Zhang](https://hanwei0912.github.io/).
       Research focus: Deep Learning and Explainable AI (Interpretability).
 
 experience: []
