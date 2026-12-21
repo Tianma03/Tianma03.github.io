@@ -8,18 +8,16 @@
     var canvas = document.createElement('canvas');
     canvas.className = 'neural-hero-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    section.insertBefore(canvas, section.firstChild);
+    section.appendChild(canvas);
 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var width = 0;
     var height = 0;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var nodes = [];
     var mouse = { x: -9999, y: -9999, active: false };
-    var isVisible = true;
     var rafId = null;
 
     function isDarkMode() {
@@ -28,24 +26,25 @@
 
     function buildNodes() {
       var area = width * height;
-      var targetCount = Math.max(26, Math.min(72, Math.floor(area / 14500)));
+      var targetCount = Math.max(36, Math.min(82, Math.floor(area / 12000)));
       nodes = [];
       for (var i = 0; i < targetCount; i++) {
-        var speed = 0.18 + Math.random() * 0.28;
+        var speed = 0.45 + Math.random() * 0.55;
         var angle = Math.random() * Math.PI * 2;
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          r: 1.6 + Math.random() * 1.8
+          r: 2.0 + Math.random() * 1.8
         });
       }
     }
 
-    function resize() {
+    function resize(force) {
       var rect = section.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
+      if (!force && Math.abs(rect.width - width) < 2 && Math.abs(rect.height - height) < 2) return;
       width = rect.width;
       height = rect.height;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -53,44 +52,41 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       buildNodes();
-      if (reducedMotion) drawFrame(false);
     }
 
-    function drawFrame(step) {
+    function drawFrame() {
       ctx.clearRect(0, 0, width, height);
 
       var dark = isDarkMode();
       var nodeRGB = dark ? '165, 180, 252' : '79, 70, 229';
       var lineRGB = dark ? '129, 140, 248' : '99, 102, 241';
-      var maxDist = width < 640 ? 115 : 145;
-      var mouseDist = width < 640 ? 130 : 175;
+      var maxDist = width < 640 ? 120 : 155;
+      var mouseDist = width < 640 ? 140 : 190;
 
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        if (step) {
-          n.x += n.vx;
-          n.y += n.vy;
+        n.x += n.vx;
+        n.y += n.vy;
 
-          if (n.x < -10) n.x = width + 10;
-          else if (n.x > width + 10) n.x = -10;
-          if (n.y < -10) n.y = height + 10;
-          else if (n.y > height + 10) n.y = -10;
+        if (n.x < 0) { n.x = 0; n.vx = Math.abs(n.vx); }
+        else if (n.x > width) { n.x = width; n.vx = -Math.abs(n.vx); }
+        if (n.y < 0) { n.y = 0; n.vy = Math.abs(n.vy); }
+        else if (n.y > height) { n.y = height; n.vy = -Math.abs(n.vy); }
 
-          if (mouse.active) {
-            var mdx = mouse.x - n.x;
-            var mdy = mouse.y - n.y;
-            var md = Math.sqrt(mdx * mdx + mdy * mdy);
-            if (md > 25 && md < mouseDist) {
-              var pull = (1 - md / mouseDist) * 0.012;
-              n.x += mdx * pull;
-              n.y += mdy * pull;
-            }
+        if (mouse.active) {
+          var mdx = mouse.x - n.x;
+          var mdy = mouse.y - n.y;
+          var md = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (md > 30 && md < mouseDist) {
+            var pull = (1 - md / mouseDist) * 0.018;
+            n.x += mdx * pull;
+            n.y += mdy * pull;
           }
         }
       }
 
-      // Draw connecting edges between nearby nodes
-      ctx.lineWidth = 1;
+      // Draw edges
+      ctx.lineWidth = 1.1;
       for (var i = 0; i < nodes.length; i++) {
         var a = nodes[i];
         for (var j = i + 1; j < nodes.length; j++) {
@@ -99,7 +95,7 @@
           var dy = a.y - b.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxDist) {
-            var alpha = (1 - dist / maxDist) * (dark ? 0.28 : 0.22);
+            var alpha = (1 - dist / maxDist) * (dark ? 0.42 : 0.34);
             ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + alpha.toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -108,13 +104,12 @@
           }
         }
 
-        // Interactive lines to cursor
         if (mouse.active) {
           var cdx = a.x - mouse.x;
           var cdy = a.y - mouse.y;
           var cdist = Math.sqrt(cdx * cdx + cdy * cdy);
           if (cdist < mouseDist) {
-            var calpha = (1 - cdist / mouseDist) * (dark ? 0.45 : 0.35);
+            var calpha = (1 - cdist / mouseDist) * (dark ? 0.65 : 0.55);
             ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + calpha.toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -127,7 +122,7 @@
       // Draw nodes
       for (var k = 0; k < nodes.length; k++) {
         var p = nodes[k];
-        ctx.fillStyle = 'rgba(' + nodeRGB + ', ' + (dark ? 0.55 : 0.42) + ')';
+        ctx.fillStyle = 'rgba(' + nodeRGB + ', ' + (dark ? 0.72 : 0.60) + ')';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -135,60 +130,40 @@
     }
 
     function loop() {
-      if (!isVisible || document.hidden) {
-        rafId = null;
-        return;
+      if (!document.hidden) {
+        drawFrame();
       }
-      drawFrame(true);
       rafId = window.requestAnimationFrame(loop);
     }
 
-    function start() {
-      if (reducedMotion || rafId !== null || !isVisible || document.hidden) return;
-      rafId = window.requestAnimationFrame(loop);
-    }
-
-    function stop() {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
-
-    section.addEventListener('mousemove', function (e) {
+    window.addEventListener('mousemove', function (e) {
       var rect = section.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+        mouse.x = x;
+        mouse.y = y;
+        mouse.active = true;
+      } else {
+        mouse.active = false;
+      }
     }, { passive: true });
 
-    section.addEventListener('mouseleave', function () {
+    window.addEventListener('mouseleave', function () {
       mouse.active = false;
     }, { passive: true });
 
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop();
-      else start();
-    });
-
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        isVisible = entries[0] && entries[0].isIntersecting;
-        if (isVisible) start();
-        else stop();
-      }, { threshold: 0.01 });
-      io.observe(section);
-    }
-
     if ('ResizeObserver' in window) {
-      var ro = new ResizeObserver(function () { resize(); });
+      var ro = new ResizeObserver(function () { resize(false); });
       ro.observe(section);
     } else {
-      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('resize', function () { resize(false); }, { passive: true });
     }
 
-    resize();
-    start();
+    resize(true);
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(loop);
+    }
   }
 
   if (document.readyState === 'loading') {
