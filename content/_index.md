@@ -45,24 +45,22 @@ sections:
         Welcome to explore my research and feel free to reach out via email (`hutianma15299@stud.tjut.edu.cn` / `mitsuha152991@gmail.com`) or connect on GitHub and Google Scholar!
     design:
       columns: '1'
+  - block: markdown
+    content:
+      title: '📢 News'
+      subtitle: ''
+      text: |-
+        - **[2026.12]** 🎉 Our paper *"Interpretable but Fragile? Robustness of Concept Bottlenecks under Geometric-Semantic Perturbations"* has been accepted to **NeurIPS 2026**!
+        - **[2026.09]** 📄 Released our preprint on Concept Bottleneck Model robustness on [arXiv](https://arxiv.org/abs/2609.38625).
+    design:
+      columns: '1'
   - block: collection
     id: papers
     content:
-      title: Featured Publications
+      title: Publications
       filters:
         folders:
           - publications
-        featured_only: true
     design:
       view: pub-horizontal
-  - block: collection
-    content:
-      title: Recent Publications
-      text: ''
-      filters:
-        folders:
-          - publications
-        exclude_featured: false
-    design:
-      view: citation
 ---

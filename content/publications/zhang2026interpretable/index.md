@@ -32,6 +32,9 @@ tags:
 
 featured: true
 
+ccf_rank: 'CCF A'
+github_repo: 'Tianma03/Interpretable-but-Fragile-Robustness-of-Concept-Bottlenecks-under-Geometric-Semantic-Perturbations'
+
 links:
   - type: preprint
     label: arXiv
@@ -39,6 +42,9 @@ links:
   - type: preprint
     label: OpenReview
     url: https://openreview.net/forum?id=GckHR5gDV2
+  - type: code
+    label: Code
+    url: https://github.com/Tianma03/Interpretable-but-Fragile-Robustness-of-Concept-Bottlenecks-under-Geometric-Semantic-Perturbations
 
 image:
   caption: 'Overview of the generator-based evaluation framework under geometric and semantic perturbations.'

@@ -33,6 +33,19 @@
             </span>
           {{ end }}
         {{ end }}
+        {{ with $item.Params.ccf_rank }}
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-500 text-white tracking-wide shadow-xs">
+            {{ . }}
+          </span>
+        {{ end }}
+        {{ with $item.Params.github_repo }}
+          <a href="https://github.com/{{ . }}" target="_blank" rel="noopener" class="inline-flex items-center hover:opacity-85 transition-opacity" title="View on GitHub">
+            <img src="https://img.shields.io/github/stars/{{ . }}?style=flat&logo=github&label=GitHub%20Stars&labelColor=181717&color=0284c7"
+                 alt="GitHub Stars"
+                 class="h-5 rounded-sm"
+                 loading="lazy">
+          </a>
+        {{ end }}
         {{ with $item.Params.tags }}
           {{ range first 2 . }}
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
