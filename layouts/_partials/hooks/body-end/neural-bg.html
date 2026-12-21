@@ -1,14 +1,13 @@
-{{ if .IsHome }}
 <script>
 (function () {
-  function initNeuralHeroBg() {
-    var section = document.getElementById('section-resume-biography-3');
-    if (!section || section.querySelector('.neural-hero-canvas')) return;
+  function initNeuralPageBg() {
+    if (document.querySelector('.neural-page-canvas')) return;
 
+    var host = document.getElementById('page-bg') || document.body;
     var canvas = document.createElement('canvas');
-    canvas.className = 'neural-hero-canvas';
+    canvas.className = 'neural-page-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    section.appendChild(canvas);
+    host.appendChild(canvas);
 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -26,27 +25,28 @@
 
     function buildNodes() {
       var area = width * height;
-      var targetCount = Math.max(36, Math.min(82, Math.floor(area / 12000)));
+      var targetCount = Math.max(40, Math.min(88, Math.floor(area / 15500)));
       nodes = [];
       for (var i = 0; i < targetCount; i++) {
-        var speed = 0.45 + Math.random() * 0.55;
+        var speed = 0.40 + Math.random() * 0.50;
         var angle = Math.random() * Math.PI * 2;
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          r: 2.0 + Math.random() * 1.8
+          r: 1.9 + Math.random() * 1.7
         });
       }
     }
 
     function resize(force) {
-      var rect = section.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      if (!force && Math.abs(rect.width - width) < 2 && Math.abs(rect.height - height) < 2) return;
-      width = rect.width;
-      height = rect.height;
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      if (!w || !h) return;
+      if (!force && Math.abs(w - width) < 4 && Math.abs(h - height) < 4) return;
+      width = w;
+      height = h;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -61,7 +61,7 @@
       var nodeRGB = dark ? '165, 180, 252' : '79, 70, 229';
       var lineRGB = dark ? '129, 140, 248' : '99, 102, 241';
       var maxDist = width < 640 ? 120 : 155;
-      var mouseDist = width < 640 ? 140 : 190;
+      var mouseDist = width < 640 ? 140 : 195;
 
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
@@ -78,7 +78,7 @@
           var mdy = mouse.y - n.y;
           var md = Math.sqrt(mdx * mdx + mdy * mdy);
           if (md > 30 && md < mouseDist) {
-            var pull = (1 - md / mouseDist) * 0.018;
+            var pull = (1 - md / mouseDist) * 0.016;
             n.x += mdx * pull;
             n.y += mdy * pull;
           }
@@ -86,7 +86,7 @@
       }
 
       // Draw edges
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 1.05;
       for (var i = 0; i < nodes.length; i++) {
         var a = nodes[i];
         for (var j = i + 1; j < nodes.length; j++) {
@@ -95,7 +95,7 @@
           var dy = a.y - b.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxDist) {
-            var alpha = (1 - dist / maxDist) * (dark ? 0.42 : 0.34);
+            var alpha = (1 - dist / maxDist) * (dark ? 0.36 : 0.28);
             ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + alpha.toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -109,7 +109,7 @@
           var cdy = a.y - mouse.y;
           var cdist = Math.sqrt(cdx * cdx + cdy * cdy);
           if (cdist < mouseDist) {
-            var calpha = (1 - cdist / mouseDist) * (dark ? 0.65 : 0.55);
+            var calpha = (1 - cdist / mouseDist) * (dark ? 0.58 : 0.48);
             ctx.strokeStyle = 'rgba(' + lineRGB + ', ' + calpha.toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -122,7 +122,7 @@
       // Draw nodes
       for (var k = 0; k < nodes.length; k++) {
         var p = nodes[k];
-        ctx.fillStyle = 'rgba(' + nodeRGB + ', ' + (dark ? 0.72 : 0.60) + ')';
+        ctx.fillStyle = 'rgba(' + nodeRGB + ', ' + (dark ? 0.65 : 0.52) + ')';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -137,28 +137,18 @@
     }
 
     window.addEventListener('mousemove', function (e) {
-      var rect = section.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
-        mouse.x = x;
-        mouse.y = y;
-        mouse.active = true;
-      } else {
-        mouse.active = false;
-      }
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
     }, { passive: true });
 
     window.addEventListener('mouseleave', function () {
       mouse.active = false;
     }, { passive: true });
 
-    if ('ResizeObserver' in window) {
-      var ro = new ResizeObserver(function () { resize(false); });
-      ro.observe(section);
-    } else {
-      window.addEventListener('resize', function () { resize(false); }, { passive: true });
-    }
+    window.addEventListener('resize', function () {
+      resize(false);
+    }, { passive: true });
 
     resize(true);
     if (rafId === null) {
@@ -167,10 +157,9 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNeuralHeroBg);
+    document.addEventListener('DOMContentLoaded', initNeuralPageBg);
   } else {
-    initNeuralHeroBg();
+    initNeuralPageBg();
   }
 })();
 </script>
-{{ end }}
