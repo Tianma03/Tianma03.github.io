@@ -525,8 +525,12 @@ a[href="https://www.tjut.edu.cn/"]:hover::before {
 .bgm-disc {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #1e3a8a, #4f46e5, #7c3aed);
-  animation: bgm-disc-spin 9s linear infinite;
+  background-color: #1e3a8a;
+  background-image: url("/media/bgm-cover.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.78);
+  animation: bgm-disc-spin 10s linear infinite;
   animation-play-state: paused;
 }
 
