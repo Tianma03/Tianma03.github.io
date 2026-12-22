@@ -1,0 +1,84 @@
+{{ if fileExists "static/audio/bgm.mp3" }}
+<!-- Floating glassmorphic BGM player (activates automatically when static/audio/bgm.mp3 is present) -->
+<div id="bgm-player" class="bgm-player" role="region" aria-label="Background music player">
+  <button id="bgm-toggle" type="button" class="bgm-toggle" aria-label="Play background music" title="Play / Pause BGM">
+    <span class="bgm-disc" aria-hidden="true"></span>
+    <span class="bgm-icon" aria-hidden="true">▶</span>
+  </button>
+  <div class="bgm-meta">
+    <div class="bgm-title">三葉のテーマ</div>
+    <div class="bgm-artist">RADWIMPS</div>
+  </div>
+  <button id="bgm-mute" type="button" class="bgm-mute" aria-label="Mute or unmute" title="Mute / Unmute">🔊</button>
+  <audio id="bgm-audio" src="/audio/bgm.mp3" loop preload="metadata"></audio>
+</div>
+
+<script>
+(function () {
+  var player = document.getElementById('bgm-player');
+  var audio = document.getElementById('bgm-audio');
+  var toggleBtn = document.getElementById('bgm-toggle');
+  var iconSpan = toggleBtn ? toggleBtn.querySelector('.bgm-icon') : null;
+  var muteBtn = document.getElementById('bgm-mute');
+  if (!player || !audio || !toggleBtn) return;
+
+  audio.volume = 0.45;
+
+  function syncUI() {
+    var playing = !audio.paused && !audio.ended;
+    player.classList.toggle('is-playing', playing);
+    if (iconSpan) iconSpan.textContent = playing ? '❚❚' : '▶';
+    toggleBtn.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+    if (muteBtn) muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+  }
+
+  function saveState() {
+    try {
+      sessionStorage.setItem('hb_bgm_playing', (!audio.paused).toString());
+      sessionStorage.setItem('hb_bgm_time', String(audio.currentTime || 0));
+      sessionStorage.setItem('hb_bgm_muted', String(audio.muted));
+    } catch (e) {}
+  }
+
+  // Restore position/state across page navigation within the same tab
+  try {
+    var savedTime = parseFloat(sessionStorage.getItem('hb_bgm_time') || '0');
+    var savedMuted = sessionStorage.getItem('hb_bgm_muted') === 'true';
+    var wasPlaying = sessionStorage.getItem('hb_bgm_playing') === 'true';
+    audio.muted = savedMuted;
+    if (savedTime > 0) {
+      audio.addEventListener('loadedmetadata', function () {
+        if (savedTime < audio.duration) audio.currentTime = savedTime;
+      }, { once: true });
+    }
+    if (wasPlaying) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { syncUI(); });
+    }
+  } catch (e) {}
+
+  toggleBtn.addEventListener('click', function () {
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      audio.pause();
+    }
+  });
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', function () {
+      audio.muted = !audio.muted;
+      syncUI();
+      saveState();
+    });
+  }
+
+  audio.addEventListener('play', function () { syncUI(); saveState(); });
+  audio.addEventListener('pause', function () { syncUI(); saveState(); });
+  window.addEventListener('beforeunload', saveState);
+
+  syncUI();
+})();
+</script>
+{{ end }}
