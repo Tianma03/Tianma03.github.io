@@ -6,16 +6,21 @@
 {{ $year_value := $item.Params.event_start | default $item.Date }}
 {{ $year := (time $year_value).Format "2006" }}
 
-<article class="group flex flex-col md:flex-row items-stretch bg-white dark:bg-zinc-900 rounded-2xl ring-1 ring-zinc-900/10 dark:ring-white/10 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+<article class="pub-glass-card group flex flex-col md:flex-row items-stretch bg-white/85 dark:bg-zinc-900/80 backdrop-blur-md rounded-2xl ring-1 ring-indigo-500/15 dark:ring-indigo-400/20 shadow-md hover:shadow-xl hover:ring-indigo-500/35 transition-all duration-300 overflow-hidden">
   {{ with $resource }}
-  <div class="md:w-5/12 lg:w-1/2 shrink-0 bg-white flex items-center justify-center p-4 sm:p-5 border-b md:border-b-0 md:border-r border-zinc-100 dark:border-zinc-800">
-    <a href="{{ $link }}" class="block w-full">
+  <div class="md:w-5/12 lg:w-1/2 shrink-0 bg-white flex items-center justify-center p-4 sm:p-5 border-b md:border-b-0 md:border-r border-zinc-100 dark:border-zinc-800 relative">
+    <button type="button"
+            class="pub-figure-trigger relative block w-full cursor-zoom-in text-left focus:outline-none"
+            data-lightbox-src="{{ .RelPermalink }}"
+            data-lightbox-caption="{{ $item.Title | plainify }}"
+            aria-label="Zoom paper figure">
       <img src="{{ .RelPermalink }}"
            alt="{{ $item.Title | plainify }}"
            class="w-full h-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
            loading="lazy"
            decoding="async">
-    </a>
+      <span class="pub-zoom-hint">Click to zoom</span>
+    </button>
   </div>
   {{ end }}
 
@@ -75,7 +80,7 @@
     </div>
 
     {{ if $has_attachments }}
-    <div class="pt-2 flex flex-wrap gap-2">
+    <div class="pt-3 flex flex-wrap gap-2">
       {{ partial "page_links" (dict "page" $item "is_list" 1) }}
     </div>
     {{ end }}

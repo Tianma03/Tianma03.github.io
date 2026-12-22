@@ -34,6 +34,7 @@ sections:
         size: medium # Options: small (150px), medium (200px, default), large (320px), xl (400px), xxl (500px)
         shape: circle # Options: circle (default), square, rounded
   - block: markdown
+    id: research
     content:
       title: '📚 My Research'
       subtitle: ''
@@ -51,8 +52,8 @@ sections:
       title: '📢 News'
       subtitle: ''
       text: |-
-        - **[2026.12]** 🎉 Our paper *"Interpretable but Fragile? Robustness of Concept Bottlenecks under Geometric-Semantic Perturbations"* has been accepted to **NeurIPS 2026**!
-        - **[2026.09]** 📄 Released our preprint on Concept Bottleneck Model robustness on [arXiv](https://arxiv.org/abs/2609.38625).
+        - **2026.12** 🎉 Our paper *"Interpretable but Fragile? Robustness of Concept Bottlenecks under Geometric-Semantic Perturbations"* has been accepted to **NeurIPS 2026**!
+        - **2026.09** 📄 Released our preprint on Concept Bottleneck Model robustness on [arXiv](https://arxiv.org/abs/2609.38625).
     design:
       columns: '1'
   - block: collection
