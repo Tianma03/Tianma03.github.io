@@ -15,10 +15,10 @@ role: M.S. student in Computer Science
 bio: |
   I am an M.S. student in Computer Science at Tianjin University of Technology,
   advised by [Prof. Xu Cheng](https://cs.tjut.edu.cn/info/1211/2197.htm) and
-  [Dr. Hanwei Zhang](https://hanwei0912.github.io/) (Saarland University).
-  My research focuses on Deep Learning and Explainable AI (Interpretability),
-  with an emphasis on understanding neural network representations and building
-  transparent, trustworthy AI systems.
+  [Dr. Hanwei Zhang](https://hanwei0912.github.io/) (Dependable AI Systems Group, Saarland University).
+  My research investigates how deep neural networks represent human-understandable concepts and
+  maintain reliability under geometric and semantic perturbations.
+  Feel free to reach out for research discussions or collaborations.
 
 affiliations:
   - name: Tianjin University of Technology
@@ -39,9 +39,10 @@ links:
     url: https://orcid.org/0009-0004-6503-4460
 
 interests:
-  - Deep Learning
-  - Explainable AI (XAI)
-  - Model Interpretability
+  - Trustworthy Machine Learning
+  - Explainable AI (Interpretability)
+  - Concept Bottleneck Models
+  - Model Robustness
 
 education:
   - degree: M.S. in Computer Science

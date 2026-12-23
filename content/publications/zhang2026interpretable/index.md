@@ -54,3 +54,22 @@ image:
 projects: []
 slides: ""
 ---
+
+> **TL;DR:** Interpretability and robustness are distinct objectives — interpretable concept bottlenecks do not inherently or uniformly improve robustness, but instead redistribute model sensitivity across geometric and semantic perturbation spaces.
+
+### Key Contributions
+
+- **Disentangled Evaluation Framework:** Introduces a generator-based framework enabling controlled comparisons between standard classifiers and Concept Bottleneck Models (CBMs) under two distinct regimes: *continuous geometric perturbations* in latent space and *discrete semantic interventions* in concept space.
+- **Empirical & Certified Robustness Analysis:** Evaluates robustness both empirically (via prediction and concept-level sensitivity metrics) and certifiably (via randomized smoothing in both latent and concept spaces).
+- **Reconciling Prior Findings:** Clarifies how task conditions—including class semantic similarity and concept vocabulary size—govern the nuanced interpretability–robustness trade-off across model families.
+
+### BibTeX
+
+```bibtex
+@inproceedings{zhang2026interpretable,
+  title={Interpretable but Fragile? Robustness of Concept Bottlenecks under Geometric-Semantic Perturbations},
+  author={Zhang, Hanwei and Hu, Tianma and Jin, Gaojie and Cheng, Xu and Mu, Ronghui},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2026}
+}
+```
